@@ -1,0 +1,21 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared Renovate settings for jrduncans repositories. A repository uses them with a renovate.json that extends github>jrduncans/renovate-config.",
+  "extends": ["config:recommended", "group:allNonMajor", ":disableDependencyDashboard"],
+  "timezone": "America/Los_Angeles",
+  "schedule": ["* * * * 1"],
+  "updateNotScheduled": false,
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
+  "automerge": false,
+  "labels": ["dependencies"],
+  "postUpdateOptions": ["gomodTidy"],
+  "packageRules": [
+    {
+      "description": "Renovate reads required_version as Terraform's version. These repositories run OpenTofu, whose version mise.toml pins.",
+      "matchManagers": ["terraform"],
+      "matchDepTypes": ["required_version"],
+      "enabled": false
+    }
+  ]
+}
