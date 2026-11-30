@@ -29,8 +29,11 @@ request.
   for the next Monday, so each repository gets at most one routine pull request
   a week. If one falls behind `main` mid-week, use GitHub's "Update branch"
   button or the rebase checkbox in its description.
-- **Versions at least 7 days old.**
-- **Security fixes skip the schedule and the 7 days.** They need Dependabot
+- **Versions at least 3 days old.** Malicious or broken releases are usually
+  caught and pulled within a day or two, and npm packages can be unpublished
+  for 72 hours. With the weekly schedule, updates arrive 3 to 10 days after
+  release.
+- **Security fixes skip the schedule and the 3 days.** They need Dependabot
   alerts on, which they are for every repository.
 - **No automerge.**
 - **`go mod tidy` after Go updates**, as Dependabot does.
