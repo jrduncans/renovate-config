@@ -6,4 +6,15 @@ lockfile = true
 lockfile_platforms = ["linux-x64", "macos-arm64"]
 
 [tools]
+# Runs renovate-config-validator.
+node = "24.22.3"
+# For renovate-config-validator. Keep it current so the validator knows every
+# option the hosted Renovate app does; Renovate bumps it.
+#
+# @yarnpkg/libzip 3.2.2 (from @yarnpkg/core) has no provenance though 3.2.0
+# and 3.2.1 did, so the trust policy refuses it. Reviewed: Yarn's lead
+# maintainer published it by hand in September 2025 rather than through the
+# release bot. The exclusion names that one version, so a later release is
+# checked again.
+"npm:renovate" = { version = "45.4.0", trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"] }
 jactionlint = "2.7.0"

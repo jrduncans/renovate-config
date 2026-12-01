@@ -29,11 +29,5 @@ jobs:
       # Every repository extends this preset, so a mistake here breaks
       # Renovate everywhere. --strict also fails on options Renovate would
       # migrate; --no-global checks the files as repository configuration, not
-      # self-hosted configuration. It runs Renovate's own image, pinned by
-      # digest, rather than its npm package and dependency tree, and Renovate
-      # keeps the tag current.
-      - name: Validate the Renovate configuration
-        uses: docker://ghcr.io/renovatebot/renovate:45.4.0@sha256:fee4fdbe137e25cfaa5f4a53f6be4869afae9fd6e32dc94c8855554d8f020f89
-        with:
-          entrypoint: renovate-config-validator
-          args: --strict --no-global default.json renovate.json
+      # self-hosted configuration. renovate comes from mise.toml.
+      - run: renovate-config-validator --strict --no-global default.json renovate.json
