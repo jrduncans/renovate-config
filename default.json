@@ -16,6 +16,13 @@
       "matchManagers": ["terraform"],
       "matchDepTypes": ["required_version"],
       "enabled": false
+    },
+    {
+      "description": "rumdl tags its releases v0.3.10, and Renovate's mise manager has no built-in mapping that strips the v, so it would write rumdl = \"v0.3.10\" into mise.toml. Remove once Renovate maps rumdl itself.",
+      "matchManagers": ["mise"],
+      "matchDatasources": ["github-releases"],
+      "matchPackageNames": ["rvben/rumdl"],
+      "extractVersion": "^v(?<version>.+)$"
     }
   ]
 }
