@@ -1,0 +1,9 @@
+[settings]
+# Record exact versions and checksums in mise.lock; CI installs with --locked.
+lockfile = true
+# Lock only where tools are installed: CI (linux-x64) and local development
+# (macos-arm64).
+lockfile_platforms = ["linux-x64", "macos-arm64"]
+
+[tools]
+jactionlint = "2.7.0"

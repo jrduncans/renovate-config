@@ -45,3 +45,10 @@ request.
   [developer.mend.io](https://developer.mend.io) shows the same things:
   detected dependencies, updates held back and why, and checkboxes to create
   them now.
+
+## Checks
+
+CI (`.github/workflows/ci.yml`) runs `renovate-config-validator --strict` on
+`default.json` and this repository's own `renovate.json`, which extends the
+preset so Renovate keeps the validator's image and the workflow's actions
+current.
