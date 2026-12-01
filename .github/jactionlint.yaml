@@ -1,0 +1,9 @@
+# jactionlint settings (CI runs jactionlint; see .github/workflows/ci.yml).
+rules:
+  # Every action pinned to a commit needs a version comment after it, which
+  # Renovate reads to update the pin.
+  missing-version-comment: error
+  # The version comment must name the commit that is pinned. It needs the
+  # GitHub API, so it runs only where online checks are on: CI sets
+  # JACTIONLINT_ONLINE.
+  ref-version-mismatch: error

@@ -26,6 +26,12 @@ jobs:
         with:
           version: 2026.12.0
       - run: jactionlint
+        env:
+          # Turns on jactionlint's online checks (version comments that don't match
+          # their commit, impostor commits, actions with known vulnerabilities),
+          # which query the GitHub API with this token.
+          JACTIONLINT_ONLINE: "1"
+          GITHUB_TOKEN: ${{ github.token }}
       # Every repository extends this preset, so a mistake here breaks
       # Renovate everywhere. --strict also fails on options Renovate would
       # migrate; --no-global checks the files as repository configuration, not
