@@ -16,5 +16,9 @@ node = "24.22.3"
 # maintainer published it by hand in September 2025 rather than through the
 # release bot. The exclusion names that one version, so a later release is
 # checked again.
-"npm:renovate" = { version = "45.4.0", trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"] }
+#
+# re2's install script fetches or builds its native module. Without it
+# Renovate falls back to JavaScript regular expressions, which accept
+# patterns (such as lookaheads) that RE2, and so the hosted app, rejects.
+"npm:renovate" = { version = "45.4.0", trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"], allow_builds = ["re2"] }
 jactionlint = "2.7.0"

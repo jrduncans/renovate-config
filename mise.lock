@@ -34,11 +34,12 @@ url = "https://nodejs.org/dist/v24.22.3/node-v24.22.3-darwin-arm64.tar.gz"
 
 [[tools."npm:renovate"]]
 version = "45.4.0"
-aube = { path = ".mise/locks/npm-renovate/45.4.0~aa673d8d", digest = "sha256:7ec45052da3b8cbed815e9444c981081201f8f86f51f43eeaf5114ef6b225727" }
+aube = { path = ".mise/locks/npm-renovate/45.4.0~026f02c4", digest = "sha256:7ec45052da3b8cbed815e9444c981081201f8f86f51f43eeaf5114ef6b225727" }
 backend = "npm:renovate"
 specifiers = ["45.4.0"]
 
 [tools."npm:renovate".options]
+allow_builds = '["re2"]'
 trust_policy_excludes = '["@yarnpkg/libzip@3.2.2"]'
 
 [tools."npm:renovate".provenance]
