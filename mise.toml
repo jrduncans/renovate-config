@@ -1,0 +1,24 @@
+[settings]
+# Record exact versions and checksums in mise.lock; CI installs with --locked.
+lockfile = true
+# Lock only where tools are installed: CI (linux-x64) and local development
+# (macos-arm64).
+lockfile_platforms = ["linux-x64", "macos-arm64"]
+
+[tools]
+# Runs renovate-config-validator.
+node = "24.22.3"
+# For renovate-config-validator. Keep it current so the validator knows every
+# option the hosted Renovate app does; Renovate bumps it.
+#
+# @yarnpkg/libzip 3.2.2 (from @yarnpkg/core) has no provenance though 3.2.0
+# and 3.2.1 did, so the trust policy refuses it. Reviewed: Yarn's lead
+# maintainer published it by hand in September 2025 rather than through the
+# release bot. The exclusion names that one version, so a later release is
+# checked again.
+#
+# re2's install script fetches or builds its native module. Without it
+# Renovate falls back to JavaScript regular expressions, which accept
+# patterns (such as lookaheads) that RE2, and so the hosted app, rejects.
+"npm:renovate" = { version = "45.4.0", trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"], allow_builds = ["re2"] }
+jactionlint = "2.7.0"
