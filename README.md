@@ -39,6 +39,8 @@ request.
 - **`go mod tidy` after Go updates**, as Dependabot does.
 - **OpenTofu's `required_version` is left alone.** Renovate checks it against
   Terraform's releases; `mise.toml` pins the real OpenTofu version.
+- **rumdl versions without the `v`.** Its release tags start with `v`, which
+  Renovate's mise manager would otherwise copy into `mise.toml`.
 - **No Dependency Dashboard issue.** Each repository's page at
   [developer.mend.io](https://developer.mend.io) shows the same things:
   detected dependencies, updates held back and why, and checkboxes to create
