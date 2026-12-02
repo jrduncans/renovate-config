@@ -7,7 +7,7 @@ lockfile_platforms = ["linux-x64", "macos-arm64"]
 
 [tools]
 # Runs renovate-config-validator.
-node = "24.22.3"
+node = "26.13.1"
 # For renovate-config-validator. Keep it current so the validator knows every
 # option the hosted Renovate app does; Renovate bumps it.
 #
