@@ -18,10 +18,10 @@
       "enabled": false
     },
     {
-      "description": "rumdl tags its releases v0.3.10, and Renovate's mise manager has no built-in mapping that strips the v, so it would write rumdl = \"v0.3.10\" into mise.toml. Remove once Renovate maps rumdl itself.",
+      "description": "These tools tag their releases with a leading v, and Renovate's mise manager has no built-in mapping that strips it, so it would write versions such as mr-boxington = \"v1.32.0\" into mise.toml. mise doesn't treat those as exact versions, so locking a recent release can fail. Remove each tool once Renovate strips its v itself.",
       "matchManagers": ["mise"],
       "matchDatasources": ["github-releases"],
-      "matchPackageNames": ["rvben/rumdl"],
+      "matchPackageNames": ["jdx/jactionlint", "jdx/mr-boxington", "rvben/rumdl"],
       "extractVersion": "^v(?<version>.+)$"
     }
   ]
