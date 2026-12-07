@@ -7,7 +7,7 @@ lockfile_platforms = ["linux-x64", "macos-arm64"]
 
 [tools]
 # Runs renovate-config-validator.
-node = "26.13.1"
+node = "26.14.0"
 # For renovate-config-validator. Keep it current so the validator knows every
 # option the hosted Renovate app does; Renovate bumps it.
 #
@@ -20,5 +20,5 @@ node = "26.13.1"
 # re2's install script fetches or builds its native module. Without it
 # Renovate falls back to JavaScript regular expressions, which accept
 # patterns (such as lookaheads) that RE2, and so the hosted app, rejects.
-"npm:renovate" = { version = "45.4.0", trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"], allow_builds = ["re2"] }
+"npm:renovate" = { version = "45.15.1", trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"], allow_builds = ["re2"] }
 jactionlint = "2.7.0"
