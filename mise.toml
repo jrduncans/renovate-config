@@ -20,5 +20,5 @@ node = "26.15.0"
 # re2's install script fetches or builds its native module. Without it
 # Renovate falls back to JavaScript regular expressions, which accept
 # patterns (such as lookaheads) that RE2, and so the hosted app, rejects.
-"npm:renovate" = { version = "45.28.5", trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"], allow_builds = ["re2"] }
+"npm:renovate" = { version = "45.30.2", trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"], allow_builds = ["re2"] }
 jactionlint = "2.7.1"
