@@ -21,7 +21,7 @@
       "description": "These tools tag their releases with a leading v, and Renovate's mise manager has no built-in mapping that strips it, so it would write versions such as mr-boxington = \"v1.32.0\" into mise.toml. mise doesn't treat those as exact versions, so locking a recent release can fail. Remove each tool once Renovate strips its v itself.",
       "matchManagers": ["mise"],
       "matchDatasources": ["github-releases"],
-      "matchPackageNames": ["jdx/jactionlint", "jdx/mr-boxington", "rvben/rumdl"],
+      "matchPackageNames": ["jdx/arbitre", "jdx/mr-boxington", "rvben/rumdl"],
       "extractVersion": "^v(?<version>.+)$"
     }
   ]
