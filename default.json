@@ -3,7 +3,7 @@
   "description": "Shared Renovate settings for jrduncans repositories. A repository uses them with a renovate.json that extends github>jrduncans/renovate-config.",
   "extends": ["config:recommended", "group:allNonMajor", ":disableDependencyDashboard"],
   "timezone": "America/Los_Angeles",
-  "schedule": ["* * * * 1"],
+  "schedule": ["* 0-16 * * 5"],
   "updateNotScheduled": false,
   "minimumReleaseAge": "3 days",
   "internalChecksFilter": "strict",
