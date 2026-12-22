@@ -23,6 +23,13 @@
       "matchDatasources": ["github-releases"],
       "matchPackageNames": ["jdx/arbitre", "jdx/mr-boxington", "rvben/rumdl"],
       "extractVersion": "^v(?<version>.+)$"
+    },
+    {
+      "description": "mise names govulncheck by its command path, which the Go proxy doesn't know. Renovate then reads the module's git tags, which have no dates, and minimumReleaseAge holds back an undated release indefinitely. Looking up the module that contains the command gets dates from the proxy. Remove this once Renovate asks the proxy for the module before it reads git tags.",
+      "matchManagers": ["mise"],
+      "matchDatasources": ["go"],
+      "matchPackageNames": ["golang.org/x/vuln/cmd/govulncheck"],
+      "overridePackageName": "golang.org/x/vuln"
     }
   ]
 }
