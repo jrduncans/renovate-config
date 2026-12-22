@@ -42,6 +42,9 @@ request.
 - **arbitre, mr-boxington and rumdl versions without the `v`.** Their
   release tags start with `v`, which Renovate's mise manager would otherwise
   copy into `mise.toml`.
+- **govulncheck looked up as `golang.org/x/vuln`.** Under the command path that
+  `mise.toml` uses, Renovate finds versions without release dates, so the
+  3-day minimum would hold them back indefinitely.
 - **No Dependency Dashboard issue.** Each repository's page at
   [developer.mend.io](https://developer.mend.io) shows the same things:
   detected dependencies, updates held back and why, and checkboxes to create
